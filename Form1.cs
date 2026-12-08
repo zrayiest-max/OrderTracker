@@ -25,6 +25,9 @@ namespace OrderTracker
         public Form1()
         {
             InitializeComponent();
+            colUnitPrice.DefaultCellStyle.Format = "N0";
+            dgvOrderItems.DefaultValuesNeeded += dgvOrderItems_DefaultValuesNeeded;
+            SetAllTextBoxesUppercase(this);
             tabMain.SelectedIndexChanged += tabMain_SelectedIndexChanged;
             dgvOrderItems.EditMode = DataGridViewEditMode.EditOnKeystrokeOrF2;
             colOrderId = new DataGridViewTextBoxColumn();
@@ -42,6 +45,97 @@ namespace OrderTracker
             LoadDatabaseInfo();
             LoadDashboard();
             LoadRecentOrders();
+        }
+        // Tangkap Enter di level Form sebelum perilaku bawaan DataGridView.
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Enter &&
+                dgvOrderItems.ContainsFocus &&
+                dgvOrderItems.CurrentCell != null)
+            {
+                MoveToNextOrderItemCell();
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void MoveToNextOrderItemCell()
+        {
+            if (dgvOrderItems.CurrentCell == null)
+                return;
+
+            int currentRow = dgvOrderItems.CurrentCell.RowIndex;
+            string currentColumnName = dgvOrderItems.CurrentCell.OwningColumn.Name;
+
+            // Jika validasi cell gagal, jangan pindahkan kursor.
+            if (!dgvOrderItems.EndEdit())
+                return;
+
+            string[] editableColumns =
+            {
+                "colItemName",
+                "colQuantity",
+                "colUnitPrice",
+                "colReceived",
+                "colDescription"
+            };
+
+            int currentIndex = Array.IndexOf(editableColumns, currentColumnName);
+            if (currentIndex < 0)
+                return;
+
+            int nextRow = currentRow;
+            string nextColumnName;
+
+            if (currentIndex < editableColumns.Length - 1)
+            {
+                nextColumnName = editableColumns[currentIndex + 1];
+            }
+            else
+            {
+                nextRow++;
+                nextColumnName = "colItemName";
+
+                // Pada grid tanpa data binding, buat baris jika placeholder tidak tersedia.
+                if (nextRow >= dgvOrderItems.Rows.Count)
+                {
+                    if (dgvOrderItems.DataSource == null &&
+                        !dgvOrderItems.AllowUserToAddRows)
+                    {
+                        nextRow = dgvOrderItems.Rows.Add();
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
+            }
+
+            int nextColumnIndex = dgvOrderItems.Columns[nextColumnName].Index;
+            DataGridViewCell nextCell = dgvOrderItems.Rows[nextRow].Cells[nextColumnIndex];
+
+            if (!nextCell.Visible || nextCell.ReadOnly)
+                return;
+
+            dgvOrderItems.CurrentCell = nextCell;
+            dgvOrderItems.BeginEdit(true);
+        }
+
+        private void SetAllTextBoxesUppercase(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control is TextBox textBox)
+                {
+                    textBox.CharacterCasing = CharacterCasing.Upper;
+                }
+
+                if (control.HasChildren)
+                {
+                    SetAllTextBoxesUppercase(control);
+                }
+            }
         }
 
         private void LoadDashboard()
@@ -107,17 +201,17 @@ namespace OrderTracker
         {
             var orders = _orderService.GetRecentOrders();
             orders = orders
+                // Status: Order aktif lebih dahulu, lalu Selesai/Dibatalkan.
                 .OrderBy(x =>
                     x.Status == "Selesai" || x.Status == "Dibatalkan" ? 1 : 0)
-                .ThenByDescending(x =>
-                    x.OrderAge > 30 ? 4 :
-                    x.OrderAge > 14 ? 3 :
-                    x.OrderAge > 7 ? 2 : 1)
+                // Urgency: prioritas tertinggi ditampilkan lebih dahulu.
                 .ThenByDescending(x =>
                     x.Urgency == "Sangat Urgent" ? 4 :
                     x.Urgency == "Urgent" ? 3 :
                     x.Urgency == "Perhatian" ? 2 :
                     x.Urgency == "Normal" ? 1 : 0)
+                // Dalam tingkat urgency yang sama, tanggal order terlama lebih dahulu.
+                .ThenBy(x => x.OrderDate)
                 .ToList();
             dgvRecentOrders.AutoGenerateColumns = false;
 
@@ -129,6 +223,7 @@ namespace OrderTracker
             colOrderDate.DataPropertyName = nameof(RecentOrder.OrderDate);
             colOrderStatus.DataPropertyName = nameof(RecentOrder.Status);
             colUrgency.DataPropertyName = nameof(RecentOrder.Urgency);
+            colUrgency.HeaderText = "Urgency";
             colOrderDate.DefaultCellStyle.Format = "dd/MM/yyyy";
             colOrderDate.Visible = true;
 
@@ -339,6 +434,7 @@ namespace OrderTracker
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
             }
+
         }
 
         private void tabMain_SelectedIndexChanged(object sender, EventArgs e)
@@ -368,8 +464,18 @@ namespace OrderTracker
             // Tanggal Order default hari ini
             dtpOrderDate.Value = DateTime.Today;
 
-            // Kosongkan daftar barang
+            // Kosongkan daftar barang dari order sebelumnya.
+            dgvOrderItems.CancelEdit();
             dgvOrderItems.DataSource = null;
+
+            // Hapus semua baris input lama, tetapi pertahankan placeholder baris baru.
+            for (int i = dgvOrderItems.Rows.Count - 1; i >= 0; i--)
+            {
+                if (!dgvOrderItems.Rows[i].IsNewRow)
+                {
+                    dgvOrderItems.Rows.RemoveAt(i);
+                }
+            }
 
             // Kosongkan Activity Log
             dgvActivityLog.DataSource = null;
@@ -656,6 +762,14 @@ namespace OrderTracker
             }
         }
 
+        private void dgvOrderItems_DefaultValuesNeeded(object sender, DataGridViewRowEventArgs e)
+        {
+            e.Row.Cells["colQuantity"].Value = 0;
+            e.Row.Cells["colReceived"].Value = 0;
+            e.Row.Cells["colRemaining"].Value = 0;
+            e.Row.Cells["colStatus"].Value = "Proses";
+        }
+
         private void dgvOrderItems_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -667,6 +781,18 @@ namespace OrderTracker
             if (columnName == "colQuantity" ||
                 columnName == "colReceived")
             {
+                // Pada Order baru, grid belum terikat ke model.
+                // Hitung Sisa langsung dari Quantity - Diterima.
+                if (dgvOrderItems.DataSource == null)
+                {
+                    DataGridViewRow row = dgvOrderItems.Rows[e.RowIndex];
+
+                    int.TryParse(row.Cells["colQuantity"].Value?.ToString(), out int quantity);
+                    int.TryParse(row.Cells["colReceived"].Value?.ToString(), out int received);
+
+                    row.Cells["colRemaining"].Value = quantity - received;
+                }
+
                 dgvOrderItems.Refresh();
             }
         }
@@ -763,6 +889,7 @@ namespace OrderTracker
                 colOrderDate.DefaultCellStyle.Format = "dd/MM/yyyy";
                 colOrderDate.Visible = true;
                 colUrgency.DataPropertyName = nameof(RecentOrder.Urgency);
+                colUrgency.HeaderText = "Urgency";
                 return;
             }
 
@@ -774,7 +901,8 @@ namespace OrderTracker
             colOrderNumber.DataPropertyName = nameof(UnfinishedItemSearchResult.OrderNumber);
             colSchoolName.DataPropertyName = nameof(UnfinishedItemSearchResult.SchoolName);
             colOrderStatus.DataPropertyName = nameof(UnfinishedItemSearchResult.Status);
-
+            colUrgency.DataPropertyName = nameof(UnfinishedItemSearchResult.ItemName);
+            colUrgency.HeaderText = "Nama Barang";
             colOrderDate.Visible = false;
         }
 
@@ -956,5 +1084,15 @@ namespace OrderTracker
                     MessageBoxIcon.Error);
             }
         }
+
+        private void dgvOrderItems_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+            if (e.Control is TextBox textBox)
+            {
+                // Tetap gunakan huruf kapital.
+                textBox.CharacterCasing = CharacterCasing.Upper;
+            }
+        }
+
     }
 }

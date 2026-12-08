@@ -21,12 +21,12 @@ namespace OrderTracker.Data
 
         // Default menggunakan database testing
         public static DatabaseMode Mode { get; set; } =
-            DatabaseMode.Testing;
+            DatabaseMode.Production;
 
         public static string DatabasePath =>
             Path.Combine(
                 DatabaseFolder,
-                Mode == DatabaseMode.Testing
+                Mode == DatabaseMode.Production
                     ? "ordertracker_test.db"
                     : "ordertracker.db"
 

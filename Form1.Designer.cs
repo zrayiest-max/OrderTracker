@@ -29,19 +29,20 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle17 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle18 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle19 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle20 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle21 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle22 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle23 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle24 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle26 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle25 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             tabMain = new TabControl();
             tabDashboard = new TabPage();
             tlpDashboard = new TableLayoutPanel();
@@ -281,8 +282,8 @@
             // colOrderNumber
             // 
             colOrderNumber.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.True;
-            colOrderNumber.DefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            colOrderNumber.DefaultCellStyle = dataGridViewCellStyle1;
             colOrderNumber.FillWeight = 19.6954327F;
             colOrderNumber.HeaderText = "No. Order";
             colOrderNumber.Name = "colOrderNumber";
@@ -291,8 +292,8 @@
             // colUrgency
             // 
             colUrgency.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle15.WrapMode = DataGridViewTriState.True;
-            colUrgency.DefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            colUrgency.DefaultCellStyle = dataGridViewCellStyle2;
             colUrgency.FillWeight = 101.522842F;
             colUrgency.HeaderText = "Urgency";
             colUrgency.Name = "colUrgency";
@@ -310,8 +311,8 @@
             // colOrderDate
             // 
             colOrderDate.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewCellStyle16.Format = "dd/MMM/yyyy";
-            colOrderDate.DefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle3.Format = "dd/MMM/yyyy";
+            colOrderDate.DefaultCellStyle = dataGridViewCellStyle3;
             colOrderDate.FillWeight = 24.6192913F;
             colOrderDate.HeaderText = "Tanggal Order";
             colOrderDate.Name = "colOrderDate";
@@ -607,9 +608,9 @@
             // 
             // txtCari
             // 
-            txtCari.Location = new Point(74, 7);
+            txtCari.Location = new Point(137, 7);
             txtCari.Name = "txtCari";
-            txtCari.Size = new Size(234, 23);
+            txtCari.Size = new Size(205, 23);
             txtCari.TabIndex = 1;
             txtCari.TextChanged += txtCari_TextChanged_1;
             // 
@@ -618,9 +619,9 @@
             label9.AutoSize = true;
             label9.Location = new Point(11, 11);
             label9.Name = "label9";
-            label9.Size = new Size(58, 15);
+            label9.Size = new Size(110, 15);
             label9.TabIndex = 0;
-            label9.Text = "Cari Item:";
+            label9.Text = "Cari Sekolah / Item:";
             // 
             // tabOrder
             // 
@@ -735,6 +736,7 @@
             // 
             // txtPIC
             // 
+            txtPIC.BackColor = Color.Yellow;
             txtPIC.Location = new Point(589, 35);
             txtPIC.Name = "txtPIC";
             txtPIC.Size = new Size(250, 23);
@@ -796,6 +798,7 @@
             // 
             // txtSchoolName
             // 
+            txtSchoolName.BackColor = Color.Yellow;
             txtSchoolName.Location = new Point(135, 35);
             txtSchoolName.Name = "txtSchoolName";
             txtSchoolName.Size = new Size(250, 23);
@@ -807,9 +810,9 @@
             label11.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label11.Location = new Point(13, 38);
             label11.Name = "label11";
-            label11.Size = new Size(89, 15);
+            label11.Size = new Size(84, 15);
             label11.TabIndex = 2;
-            label11.Text = "Nama Sekolah:";
+            label11.Text = "Nama Instansi";
             // 
             // txtOrderNumber
             // 
@@ -854,14 +857,14 @@
             dgvOrderItems.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvOrderItems.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvOrderItems.BackgroundColor = SystemColors.Control;
-            dataGridViewCellStyle17.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.BackColor = SystemColors.Control;
-            dataGridViewCellStyle17.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle17.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle17.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle17.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle17.WrapMode = DataGridViewTriState.True;
-            dgvOrderItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = SystemColors.Control;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            dgvOrderItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dgvOrderItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvOrderItems.Columns.AddRange(new DataGridViewColumn[] { colItemName, colQuantity, colUnitPrice, colReceived, colRemaining, colDescription, colStatus });
             dgvOrderItems.Dock = DockStyle.Fill;
@@ -874,49 +877,50 @@
             dgvOrderItems.TabIndex = 0;
             dgvOrderItems.CellEndEdit += dgvOrderItems_CellEndEdit;
             dgvOrderItems.CellValueChanged += dgvOrderItems_CellValueChanged;
+            dgvOrderItems.EditingControlShowing += dgvOrderItems_EditingControlShowing;
             dgvOrderItems.KeyDown += dgvOrderItems_KeyDown;
             // 
             // colItemName
             // 
-            dataGridViewCellStyle18.WrapMode = DataGridViewTriState.True;
-            colItemName.DefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            colItemName.DefaultCellStyle = dataGridViewCellStyle5;
             colItemName.HeaderText = "Nama Barang";
             colItemName.Name = "colItemName";
             // 
             // colQuantity
             // 
-            dataGridViewCellStyle19.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colQuantity.DefaultCellStyle = dataGridViewCellStyle19;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colQuantity.DefaultCellStyle = dataGridViewCellStyle6;
             colQuantity.HeaderText = "Qty";
             colQuantity.Name = "colQuantity";
             // 
             // colUnitPrice
             // 
-            dataGridViewCellStyle20.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle20.Format = "N0";
-            colUnitPrice.DefaultCellStyle = dataGridViewCellStyle20;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle7.Format = "N0";
+            colUnitPrice.DefaultCellStyle = dataGridViewCellStyle7;
             colUnitPrice.HeaderText = "Harga Satuan";
             colUnitPrice.Name = "colUnitPrice";
             // 
             // colReceived
             // 
-            dataGridViewCellStyle21.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colReceived.DefaultCellStyle = dataGridViewCellStyle21;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colReceived.DefaultCellStyle = dataGridViewCellStyle8;
             colReceived.HeaderText = "Diterima";
             colReceived.Name = "colReceived";
             // 
             // colRemaining
             // 
-            dataGridViewCellStyle22.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colRemaining.DefaultCellStyle = dataGridViewCellStyle22;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colRemaining.DefaultCellStyle = dataGridViewCellStyle9;
             colRemaining.HeaderText = "Sisa";
             colRemaining.Name = "colRemaining";
             colRemaining.ReadOnly = true;
             // 
             // colDescription
             // 
-            dataGridViewCellStyle23.WrapMode = DataGridViewTriState.True;
-            colDescription.DefaultCellStyle = dataGridViewCellStyle23;
+            dataGridViewCellStyle10.WrapMode = DataGridViewTriState.True;
+            colDescription.DefaultCellStyle = dataGridViewCellStyle10;
             colDescription.HeaderText = "Deskripsi";
             colDescription.Name = "colDescription";
             // 
@@ -962,24 +966,24 @@
             dgvActivityLog.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvActivityLog.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvActivityLog.BackgroundColor = SystemColors.Control;
-            dataGridViewCellStyle24.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle24.BackColor = SystemColors.Control;
-            dataGridViewCellStyle24.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle24.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle24.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle24.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle24.WrapMode = DataGridViewTriState.True;
-            dgvActivityLog.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle24;
+            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = SystemColors.Control;
+            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle11.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle11.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle11.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = DataGridViewTriState.True;
+            dgvActivityLog.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
             dgvActivityLog.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvActivityLog.Columns.AddRange(new DataGridViewColumn[] { colActivityTime, colActivityDescription });
-            dataGridViewCellStyle26.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle26.BackColor = SystemColors.Window;
-            dataGridViewCellStyle26.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle26.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle26.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle26.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle26.WrapMode = DataGridViewTriState.True;
-            dgvActivityLog.DefaultCellStyle = dataGridViewCellStyle26;
+            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle13.BackColor = SystemColors.Window;
+            dataGridViewCellStyle13.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle13.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle13.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle13.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle13.WrapMode = DataGridViewTriState.True;
+            dgvActivityLog.DefaultCellStyle = dataGridViewCellStyle13;
             dgvActivityLog.Dock = DockStyle.Fill;
             dgvActivityLog.GridColor = SystemColors.InactiveCaption;
             dgvActivityLog.Location = new Point(8, 29);
@@ -1001,8 +1005,8 @@
             // 
             // colActivityDescription
             // 
-            dataGridViewCellStyle25.WrapMode = DataGridViewTriState.True;
-            colActivityDescription.DefaultCellStyle = dataGridViewCellStyle25;
+            dataGridViewCellStyle12.WrapMode = DataGridViewTriState.True;
+            colActivityDescription.DefaultCellStyle = dataGridViewCellStyle12;
             colActivityDescription.FillWeight = 70F;
             colActivityDescription.HeaderText = "Aktivitas";
             colActivityDescription.Name = "colActivityDescription";
@@ -1444,6 +1448,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(878, 577);
             Controls.Add(tabMain);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "OrderTracker";
@@ -1577,13 +1582,6 @@
         private TextBox txtCari;
         private Label label9;
         private Button btnReset;
-        private DataGridViewTextBoxColumn colItemName;
-        private DataGridViewTextBoxColumn colQuantity;
-        private DataGridViewTextBoxColumn colUnitPrice;
-        private DataGridViewTextBoxColumn colReceived;
-        private DataGridViewTextBoxColumn colRemaining;
-        private DataGridViewTextBoxColumn colDescription;
-        private DataGridViewTextBoxColumn colStatus;
         private DataGridViewTextBoxColumn colOrderNumber;
         private DataGridViewTextBoxColumn colUrgency;
         private DataGridViewTextBoxColumn colSchoolName;
@@ -1608,5 +1606,12 @@
         private Label label19;
         private Label label18;
         private Label label17;
+        private DataGridViewTextBoxColumn colItemName;
+        private DataGridViewTextBoxColumn colQuantity;
+        private DataGridViewTextBoxColumn colUnitPrice;
+        private DataGridViewTextBoxColumn colReceived;
+        private DataGridViewTextBoxColumn colRemaining;
+        private DataGridViewTextBoxColumn colDescription;
+        private DataGridViewTextBoxColumn colStatus;
     }
 }
