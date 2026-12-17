@@ -23,6 +23,9 @@ namespace OrderTracker
         private int? _currentOrderId = null;
         private bool _isEditMode = false;
         private PrintDocument _printDocument;
+        private BindingList<OrderItem> _orderItems = new BindingList<OrderItem>();
+        private BindingList<OrderItem> _processingItems = new BindingList<OrderItem>();
+        private BindingList<OrderItem> _completedItems = new BindingList<OrderItem>();
 
         public Form1()
         {
@@ -32,6 +35,7 @@ namespace OrderTracker
             SetAllTextBoxesUppercase(this);
             tabMain.SelectedIndexChanged += tabMain_SelectedIndexChanged;
             dgvOrderItems.EditMode = DataGridViewEditMode.EditOnKeystrokeOrF2;
+            ConfigureCompletedItemsGrid();
             colOrderId = new DataGridViewTextBoxColumn();
             cmbStatusOrder.SelectedIndex = 0;
             cmbDatabaseMode.Items.Clear();
@@ -276,6 +280,52 @@ namespace OrderTracker
             }
         }
 
+        private void ConfigureCompletedItemsGrid()
+        {
+            dgvBeres.AutoGenerateColumns = false;
+
+            // Gunakan definisi kolom yang sama agar tampilan kedua tab konsisten.
+            foreach (DataGridViewColumn column in dgvOrderItems.Columns)
+            {
+                var clonedColumn = (DataGridViewColumn)column.Clone();
+                clonedColumn.ReadOnly = true;
+                clonedColumn.DataPropertyName = column.Name switch
+                {
+                    "colItemName" => nameof(OrderItem.ItemName),
+                    "colQuantity" => nameof(OrderItem.Quantity),
+                    "colUnitPrice" => nameof(OrderItem.UnitPrice),
+                    "colReceived" => nameof(OrderItem.PendingReceivedQuantity),
+                    "colRemaining" => nameof(OrderItem.RemainingQuantity),
+                    "colDescription" => nameof(OrderItem.Description),
+                    "colStatus" => nameof(OrderItem.Status),
+                    _ => column.DataPropertyName
+                };
+                dgvBeres.Columns.Add(clonedColumn);
+            }
+
+            dgvBeres.DataSource = _completedItems;
+        }
+
+        private void RefreshOrderItemTabs()
+        {
+            _processingItems.Clear();
+            _completedItems.Clear();
+
+            foreach (OrderItem item in _orderItems)
+            {
+                if (item.Status == "Beres")
+                    _completedItems.Add(item);
+                else
+                    _processingItems.Add(item);
+            }
+
+            if (!ReferenceEquals(dgvOrderItems.DataSource, _processingItems))
+                dgvOrderItems.DataSource = _processingItems;
+
+            if (!ReferenceEquals(dgvBeres.DataSource, _completedItems))
+                dgvBeres.DataSource = _completedItems;
+        }
+
         private void LoadOrderDetails(int orderId)
         {
             // 1. Ambil informasi order
@@ -317,7 +367,11 @@ namespace OrderTracker
             // Sisa dihitung dari Quantity - ReceivedQuantity
             colRemaining.DataPropertyName = nameof(OrderItem.RemainingQuantity);
 
-            dgvOrderItems.DataSource = new BindingList<OrderItem>(items);
+            _orderItems = new BindingList<OrderItem>(items);
+            _processingItems = new BindingList<OrderItem>();
+            _completedItems = new BindingList<OrderItem>();
+            dgvBeres.DataSource = _completedItems;
+            RefreshOrderItemTabs();
 
             // 4. Ambil Activity Log
             var logs = _activityLogService.GetActivityLogsByOrderId(orderId);
@@ -334,8 +388,14 @@ namespace OrderTracker
 
         private void dgvOrderItems_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || dgvOrderItems.Columns[e.ColumnIndex].Name != "colReceived")
+            if (e.RowIndex < 0)
                 return;
+
+            if (dgvOrderItems.Columns[e.ColumnIndex].Name != "colReceived")
+            {
+                RefreshOrderItemTabs();
+                return;
+            }
 
             var row = dgvOrderItems.Rows[e.RowIndex];
 
@@ -378,6 +438,7 @@ namespace OrderTracker
             item.PendingReceivedQuantity = quantityReceived;
 
             dgvOrderItems.Refresh();
+            RefreshOrderItemTabs();
         }
 
         private void dgvOrderItems_KeyDown(object sender, KeyEventArgs e)
@@ -415,11 +476,8 @@ namespace OrderTracker
                 // Item baru yang belum tersimpan cukup dihapus dari BindingList
                 if (item.Id == 0)
                 {
-                    if (dgvOrderItems.DataSource is BindingList<OrderItem> items)
-                    {
-                        items.Remove(item);
-                    }
-
+                    _orderItems.Remove(item);
+                    RefreshOrderItemTabs();
                     return;
                 }
 
@@ -476,6 +534,10 @@ namespace OrderTracker
             // Kosongkan daftar barang dari order sebelumnya.
             dgvOrderItems.CancelEdit();
             dgvOrderItems.DataSource = null;
+            dgvBeres.DataSource = null;
+            _orderItems.Clear();
+            _processingItems.Clear();
+            _completedItems.Clear();
 
             // Hapus semua baris input lama, tetapi pertahankan placeholder baris baru.
             for (int i = dgvOrderItems.Rows.Count - 1; i >= 0; i--)
@@ -514,8 +576,7 @@ namespace OrderTracker
                 // Selesaikan proses edit pada grid
                 dgvOrderItems.EndEdit();
 
-                if (dgvOrderItems.DataSource is not BindingList<OrderItem> items)
-                    throw new Exception("Data item Order tidak ditemukan.");
+                List<OrderItem> items = _orderItems.ToList();
 
                 if (items.Count == 0)
                     throw new Exception("Order harus memiliki minimal satu item.");

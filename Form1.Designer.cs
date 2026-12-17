@@ -103,6 +103,8 @@
             txtOrderNumber = new TextBox();
             label10 = new Label();
             splitOrderContent = new SplitContainer();
+            tabOrderItems = new TabControl();
+            tabProses = new TabPage();
             dgvOrderItems = new DataGridView();
             colItemName = new DataGridViewTextBoxColumn();
             colQuantity = new DataGridViewTextBoxColumn();
@@ -111,6 +113,8 @@
             colRemaining = new DataGridViewTextBoxColumn();
             colDescription = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
+            tabBeres = new TabPage();
+            dgvBeres = new DataGridView();
             tlpActivityLog = new TableLayoutPanel();
             label16 = new Label();
             dgvActivityLog = new DataGridView();
@@ -175,7 +179,11 @@
             splitOrderContent.Panel1.SuspendLayout();
             splitOrderContent.Panel2.SuspendLayout();
             splitOrderContent.SuspendLayout();
+            tabOrderItems.SuspendLayout();
+            tabProses.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvOrderItems).BeginInit();
+            tabBeres.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvBeres).BeginInit();
             tlpActivityLog.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvActivityLog).BeginInit();
             tabDatabase.SuspendLayout();
@@ -853,7 +861,7 @@
             // 
             // splitOrderContent.Panel1
             // 
-            splitOrderContent.Panel1.Controls.Add(dgvOrderItems);
+            splitOrderContent.Panel1.Controls.Add(tabOrderItems);
             splitOrderContent.Panel1MinSize = 300;
             // 
             // splitOrderContent.Panel2
@@ -864,6 +872,28 @@
             splitOrderContent.SplitterDistance = 600;
             splitOrderContent.SplitterWidth = 6;
             splitOrderContent.TabIndex = 1;
+            // 
+            // tabOrderItems
+            // 
+            tabOrderItems.Controls.Add(tabProses);
+            tabOrderItems.Controls.Add(tabBeres);
+            tabOrderItems.Dock = DockStyle.Fill;
+            tabOrderItems.Location = new Point(0, 0);
+            tabOrderItems.Name = "tabOrderItems";
+            tabOrderItems.SelectedIndex = 0;
+            tabOrderItems.Size = new Size(600, 402);
+            tabOrderItems.TabIndex = 0;
+            // 
+            // tabProses
+            // 
+            tabProses.Controls.Add(dgvOrderItems);
+            tabProses.Location = new Point(4, 24);
+            tabProses.Name = "tabProses";
+            tabProses.Padding = new Padding(3);
+            tabProses.Size = new Size(592, 374);
+            tabProses.TabIndex = 0;
+            tabProses.Text = "Sedang Proses";
+            tabProses.UseVisualStyleBackColor = true;
             // 
             // dgvOrderItems
             // 
@@ -881,12 +911,12 @@
             dgvOrderItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvOrderItems.Columns.AddRange(new DataGridViewColumn[] { colItemName, colQuantity, colUnitPrice, colReceived, colRemaining, colDescription, colStatus });
             dgvOrderItems.Dock = DockStyle.Fill;
-            dgvOrderItems.Location = new Point(0, 0);
+            dgvOrderItems.Location = new Point(3, 3);
             dgvOrderItems.MultiSelect = false;
             dgvOrderItems.Name = "dgvOrderItems";
             dgvOrderItems.RowTemplate.Height = 28;
             dgvOrderItems.SelectionMode = DataGridViewSelectionMode.CellSelect;
-            dgvOrderItems.Size = new Size(600, 402);
+            dgvOrderItems.Size = new Size(586, 368);
             dgvOrderItems.TabIndex = 0;
             dgvOrderItems.CellEndEdit += dgvOrderItems_CellEndEdit;
             dgvOrderItems.CellValueChanged += dgvOrderItems_CellValueChanged;
@@ -897,6 +927,7 @@
             // 
             dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
             colItemName.DefaultCellStyle = dataGridViewCellStyle5;
+            colItemName.FillWeight = 87.05584F;
             colItemName.HeaderText = "Nama Barang";
             colItemName.Name = "colItemName";
             // 
@@ -904,6 +935,7 @@
             // 
             dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
             colQuantity.DefaultCellStyle = dataGridViewCellStyle6;
+            colQuantity.FillWeight = 50F;
             colQuantity.HeaderText = "Qty";
             colQuantity.Name = "colQuantity";
             // 
@@ -912,6 +944,7 @@
             dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridViewCellStyle7.Format = "N0";
             colUnitPrice.DefaultCellStyle = dataGridViewCellStyle7;
+            colUnitPrice.FillWeight = 87.05584F;
             colUnitPrice.HeaderText = "Harga Satuan";
             colUnitPrice.Name = "colUnitPrice";
             // 
@@ -919,6 +952,7 @@
             // 
             dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleRight;
             colReceived.DefaultCellStyle = dataGridViewCellStyle8;
+            colReceived.FillWeight = 60F;
             colReceived.HeaderText = "Diterima";
             colReceived.Name = "colReceived";
             // 
@@ -926,6 +960,7 @@
             // 
             dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
             colRemaining.DefaultCellStyle = dataGridViewCellStyle9;
+            colRemaining.FillWeight = 50F;
             colRemaining.HeaderText = "Sisa";
             colRemaining.Name = "colRemaining";
             colRemaining.ReadOnly = true;
@@ -934,16 +969,44 @@
             // 
             dataGridViewCellStyle10.WrapMode = DataGridViewTriState.True;
             colDescription.DefaultCellStyle = dataGridViewCellStyle10;
+            colDescription.FillWeight = 87.05584F;
             colDescription.HeaderText = "Deskripsi";
             colDescription.Name = "colDescription";
             // 
             // colStatus
             // 
             colStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colStatus.FillWeight = 87.05584F;
             colStatus.HeaderText = "Status";
             colStatus.Name = "colStatus";
             colStatus.ReadOnly = true;
             colStatus.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // tabBeres
+            // 
+            tabBeres.Controls.Add(dgvBeres);
+            tabBeres.Location = new Point(4, 24);
+            tabBeres.Name = "tabBeres";
+            tabBeres.Padding = new Padding(3);
+            tabBeres.Size = new Size(592, 374);
+            tabBeres.TabIndex = 1;
+            tabBeres.Text = "Sudah Beres";
+            tabBeres.UseVisualStyleBackColor = true;
+            // 
+            // dgvBeres
+            // 
+            dgvBeres.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvBeres.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dgvBeres.BackgroundColor = SystemColors.Control;
+            dgvBeres.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvBeres.Dock = DockStyle.Fill;
+            dgvBeres.Location = new Point(3, 3);
+            dgvBeres.Name = "dgvBeres";
+            dgvBeres.ReadOnly = true;
+            dgvBeres.RowHeadersVisible = false;
+            dgvBeres.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvBeres.Size = new Size(586, 368);
+            dgvBeres.TabIndex = 0;
             // 
             // tlpActivityLog
             // 
@@ -1465,6 +1528,7 @@
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "OrderTracker";
+            WindowState = FormWindowState.Maximized;
             tabMain.ResumeLayout(false);
             tabDashboard.ResumeLayout(false);
             tlpDashboard.ResumeLayout(false);
@@ -1492,7 +1556,11 @@
             splitOrderContent.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitOrderContent).EndInit();
             splitOrderContent.ResumeLayout(false);
+            tabOrderItems.ResumeLayout(false);
+            tabProses.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvOrderItems).EndInit();
+            tabBeres.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvBeres).EndInit();
             tlpActivityLog.ResumeLayout(false);
             tlpActivityLog.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvActivityLog).EndInit();
@@ -1557,6 +1625,10 @@
         private Label label15;
         private Label label14;
         private DateTimePicker dtpOrderDate;
+        private TabControl tabOrderItems;
+        private TabPage tabProses;
+        private TabPage tabBeres;
+        private DataGridView dgvBeres;
         private DataGridView dgvOrderItems;
         private TableLayoutPanel tlpActivityLog;
         private Label label16;
@@ -1619,6 +1691,7 @@
         private Label label19;
         private Label label18;
         private Label label17;
+        private Button btnPrint;
         private DataGridViewTextBoxColumn colItemName;
         private DataGridViewTextBoxColumn colQuantity;
         private DataGridViewTextBoxColumn colUnitPrice;
@@ -1626,6 +1699,5 @@
         private DataGridViewTextBoxColumn colRemaining;
         private DataGridViewTextBoxColumn colDescription;
         private DataGridViewTextBoxColumn colStatus;
-        private Button btnPrint;
     }
 }
