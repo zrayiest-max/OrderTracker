@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
+using System.Drawing.Printing;
 
 namespace OrderTracker
 {
@@ -21,6 +22,7 @@ namespace OrderTracker
         private bool _isOpeningExistingOrder = false;
         private int? _currentOrderId = null;
         private bool _isEditMode = false;
+        private PrintDocument _printDocument;
 
         public Form1()
         {
@@ -41,6 +43,13 @@ namespace OrderTracker
 
             lblActiveDatabase.Text =
                 $"Database Aktif: {DatabaseManager.Mode}";
+            _printDocument = new PrintDocument();
+            _printDocument.DefaultPageSettings.PaperSize =
+                new PaperSize("A4", 827, 1169);
+
+            _printDocument.DefaultPageSettings.Landscape = false;
+
+            _printDocument.PrintPage += PrintDocument_PrintPage;
             LoadLastBackupInfo();
             LoadDatabaseInfo();
             LoadDashboard();
@@ -1094,5 +1103,118 @@ namespace OrderTracker
             }
         }
 
+        private void PrintDocument_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            using (Font titleFont = new Font("Arial", 16, FontStyle.Bold))
+            using (Font headerFont = new Font("Arial", 11, FontStyle.Bold))
+            using (Font bodyFont = new Font("Arial", 10, FontStyle.Regular))
+            using (Pen pen = new Pen(Color.Black, 1))
+            {
+                int x = 50;
+                int y = 50;
+
+                e.Graphics.DrawString(
+                    "DAFTAR PERSIAPAN BARANG",
+                    titleFont,
+                    Brushes.Black,
+                    x,
+                    y
+                );
+
+                y += 40;
+
+                e.Graphics.DrawString(
+                    $"Nomor Order : {txtOrderNumber.Text}",
+                    headerFont,
+                    Brushes.Black,
+                    x,
+                    y
+                );
+
+                y += 25;
+
+                e.Graphics.DrawString(
+                    $"Nama Sekolah : {txtSchoolName.Text}",
+                    headerFont,
+                    Brushes.Black,
+                    x,
+                    y
+                );
+
+                y += 40;
+                int tableX = x;
+                int colNameWidth = 300;
+                int colRemainingWidth = 120;
+                int colCheckWidth = 100;
+                int rowHeight = 30;
+
+                // Header tabel
+                e.Graphics.DrawRectangle(pen, tableX, y, colNameWidth, rowHeight);
+                e.Graphics.DrawRectangle(pen, tableX + colNameWidth, y, colRemainingWidth, rowHeight);
+                e.Graphics.DrawRectangle(pen, tableX + colNameWidth + colRemainingWidth, y, colCheckWidth, rowHeight);
+
+                e.Graphics.DrawString("Nama Barang", headerFont, Brushes.Black, tableX + 5, y + 7);
+                e.Graphics.DrawString("Sisa Barang", headerFont, Brushes.Black, tableX + colNameWidth + 5, y + 7);
+                e.Graphics.DrawString("Checklist", headerFont, Brushes.Black, tableX + colNameWidth + colRemainingWidth + 5, y + 7);
+
+                y += rowHeight;
+                foreach (DataGridViewRow row in dgvOrderItems.Rows)
+                {
+                    if (row.IsNewRow)
+                        continue;
+
+                    string status = Convert.ToString(
+                        row.Cells[nameof(colStatus)].Value
+                    );
+
+                    if (status == "Beres")
+                        continue;
+
+                    string itemName = Convert.ToString(
+                        row.Cells[nameof(colItemName)].Value
+                    );
+
+                    string remaining = Convert.ToString(
+                        row.Cells[nameof(colRemaining)].Value
+                    );
+
+                    // Gambar kotak tabel
+                    e.Graphics.DrawRectangle(pen, tableX, y, colNameWidth, rowHeight);
+                    e.Graphics.DrawRectangle(pen, tableX + colNameWidth, y, colRemainingWidth, rowHeight);
+                    e.Graphics.DrawRectangle(pen, tableX + colNameWidth + colRemainingWidth, y, colCheckWidth, rowHeight);
+
+                    // Isi data
+                    e.Graphics.DrawString(itemName, bodyFont, Brushes.Black, tableX + 5, y + 7);
+                    e.Graphics.DrawString(remaining, bodyFont, Brushes.Black, tableX + colNameWidth + 5, y + 7);
+                    int checkSize = 12;
+
+                    int checkX = tableX + colNameWidth + colRemainingWidth +
+                                 (colCheckWidth - checkSize) / 2;
+
+                    int checkY = y + (rowHeight - checkSize) / 2;
+
+                    e.Graphics.DrawRectangle(
+                        pen,
+                        checkX,
+                        checkY,
+                        checkSize,
+                        checkSize
+                    );
+                    y += rowHeight;
+                }
+            }
+        }
+
+        private void btnPrint_Click(object sender, EventArgs e)
+        {
+            using (PrintPreviewDialog preview = new PrintPreviewDialog())
+            {
+                preview.Document = _printDocument;
+                preview.Width = 1000;
+                preview.Height = 700;
+
+                preview.ShowDialog();
+            }
+        }
     }
 }

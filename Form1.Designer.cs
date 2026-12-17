@@ -84,6 +84,7 @@
             tabOrder = new TabPage();
             tlpOrderLayout = new TableLayoutPanel();
             pnlOrderHeader = new Panel();
+            btnPrint = new Button();
             btnAddNotes = new Button();
             txtNotes = new TextBox();
             label36 = new Label();
@@ -652,6 +653,7 @@
             // pnlOrderHeader
             // 
             pnlOrderHeader.BorderStyle = BorderStyle.FixedSingle;
+            pnlOrderHeader.Controls.Add(btnPrint);
             pnlOrderHeader.Controls.Add(btnAddNotes);
             pnlOrderHeader.Controls.Add(txtNotes);
             pnlOrderHeader.Controls.Add(label36);
@@ -676,6 +678,17 @@
             pnlOrderHeader.Padding = new Padding(10);
             pnlOrderHeader.Size = new Size(854, 125);
             pnlOrderHeader.TabIndex = 0;
+            // 
+            // btnPrint
+            // 
+            btnPrint.BackColor = Color.LightSkyBlue;
+            btnPrint.Location = new Point(761, 95);
+            btnPrint.Name = "btnPrint";
+            btnPrint.Size = new Size(75, 23);
+            btnPrint.TabIndex = 18;
+            btnPrint.Text = "Print";
+            btnPrint.UseVisualStyleBackColor = false;
+            btnPrint.Click += btnPrint_Click;
             // 
             // btnAddNotes
             // 
@@ -715,7 +728,7 @@
             // btnCancel
             // 
             btnCancel.BackColor = Color.RosyBrown;
-            btnCancel.Location = new Point(683, 95);
+            btnCancel.Location = new Point(599, 95);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(75, 23);
             btnCancel.TabIndex = 13;
@@ -726,7 +739,7 @@
             // btnSave
             // 
             btnSave.BackColor = Color.GreenYellow;
-            btnSave.Location = new Point(764, 95);
+            btnSave.Location = new Point(680, 95);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(75, 23);
             btnSave.TabIndex = 12;
@@ -1613,5 +1626,6 @@
         private DataGridViewTextBoxColumn colRemaining;
         private DataGridViewTextBoxColumn colDescription;
         private DataGridViewTextBoxColumn colStatus;
+        private Button btnPrint;
     }
 }
